@@ -5,6 +5,7 @@ import { MonitorConfig } from '../types/index.js';
 const CONFIG_PATH = join(process.env.HOME || '', '.procmon', 'config.json');
 
 export const DEFAULT_CONFIG: MonitorConfig = {
+  networkMonitoringEnabled: true,
   sampleIntervalSeconds: 15,
   dbPath: '~/.procmon/monitor.db',
   retentionDays: 30,

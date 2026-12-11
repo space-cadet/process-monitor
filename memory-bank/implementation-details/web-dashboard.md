@@ -460,3 +460,6 @@ fetch('/api/analysis/network-trend').then(r => r.json()).then(console.log)
 ---
 
 *See also*: `architecture.md` for overall system design, `core-pipeline.md` for collector/analyzer/DB details, `memory-bank/tasks/T4.md` for task progress.
+
+## T25 Network checks panel — 2026-12-11 20:24:56 IST
+The Overview panel uses `network-panel.js` and `network-panel.css`, independently of the existing main dashboard script. It shows eight checks, age/status, recent transitions, and retained incidents with a native dialog and JSON download. Read-only APIs: `/api/network-health`, `/api/network-incidents`, `/api/network-incident`. See [runtime guide](../../docs/NETWORK-MONITORING.md) and [UI validation](../ui-tests/2026-12-11-network-panel.md).

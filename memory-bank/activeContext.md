@@ -1,8 +1,12 @@
 # Active Context
 
-*Last Updated: 2026-09-03 02:37 IST*
+*Last Updated: 2026-12-11 20:24:56 IST*
 
-## Current Tasks
+## Latest: T25 complete; T24 deployment reverified
+
+Network checks and incidents are deployed and verified. See [T25](tasks/T25.md), [session](sessions/2026-12-11-network-monitoring.md), and [runtime guide](../docs/NETWORK-MONITORING.md). T24 deployment was already recorded upstream in September and was reverified under Node 22.23.5 this session. T22 remains active.
+
+## Earlier task context
 
 ### ✅ T24: Watchdog Evidence Collection and Correlation — Fully Complete
 **Status:** Evidence collection, bounded persistence, alerts, incident bundles, API exposure, AND dashboard UI are all implemented and verified. T24 is complete.
@@ -221,12 +225,12 @@ See workspace beads queue for full details.
 
 Detailed implementation documentation for individual features:
 
-- [Dashboard Detail Views](memory-bank/implementation-details/dashboard-detail-views.md) (T20) — Clickable KPI cards, context-aware detail views, per-subsystem drill-down
-- [Cross-Platform Implementation](memory-bank/implementation-details/cross-platform-implementation.md) (T19) — Platform detection, OS-specific modules, support matrix
-- [Spike Detection](memory-bank/implementation-details/spike-detection-implementation.md) (T1) — Dual-threshold algorithm, baseline tracking, cooldown system
-- [Drain Detection](memory-bank/implementation-details/drain-detection-implementation.md) (T1) — Sliding window analysis, process correlation, alert format
-- [Battery Impact Analysis](memory-bank/implementation-details/battery-impact-implementation.md) (T1) — Scoring formula, accumulation strategy, dashboard display
-- [Multi-Device Dashboard](memory-bank/implementation-details/multi-device-dashboard-implementation.md) (T17) — Device identity, QR pairing, peer polling, network discovery
+- [Dashboard Detail Views](implementation-details/dashboard-detail-views.md) (T20) — Clickable KPI cards, context-aware detail views, per-subsystem drill-down
+- [Cross-Platform Implementation](implementation-details/cross-platform-implementation.md) (T19) — Platform detection, OS-specific modules, support matrix
+- [Spike Detection](implementation-details/spike-detection-implementation.md) (T1) — Dual-threshold algorithm, baseline tracking, cooldown system
+- [Drain Detection](implementation-details/drain-detection-implementation.md) (T1) — Sliding window analysis, process correlation, alert format
+- [Battery Impact Analysis](implementation-details/battery-impact-implementation.md) (T1) — Scoring formula, accumulation strategy, dashboard display
+- [Multi-Device Dashboard](implementation-details/multi-device-dashboard-implementation.md) (T17) — Device identity, QR pairing, peer polling, network discovery
 
 ## System Status
 - **Battery**: 53% (discharging, MacBook Air)

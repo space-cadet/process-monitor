@@ -499,3 +499,6 @@ The monitor picks the first interface where `operstate === 'up' && (rx_bytes > 0
 
 ### Counter Resets
 Disk and network counters reset to zero on system reboot. The frontend clamps negative deltas to 0 when computing rates.
+
+## T25 network sampling — 2026-12-11 20:24:56 IST
+`Monitor` runs `NetworkFailureMonitor` during each sampling cycle. `NetworkHealthStore` uses the existing SQLite connection for seven-day/20,000-record history and local failure bundles. Probe commands have time/output limits and run concurrently after the Wi-Fi route lookup. See [network monitoring](../../docs/NETWORK-MONITORING.md) for failure rules, retention, and tests.

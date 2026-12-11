@@ -1,3 +1,4 @@
+import { NetworkHealthStore } from '../core/NetworkFailureMonitor.js';
 import { TimeSeriesDB } from '../storage/TimeSeriesDB.js';
 import { SystemCollector } from '../core/SystemCollector.js';
 import { DeviceRegistry } from '../core/DeviceRegistry.js';
@@ -252,6 +253,31 @@ const server = createServer(async (req, res) => {
   }
 
   // API routes
+  if (pathname === '/api/network-incidents' && req.method === 'GET') {
+    try { json(res, 200, { incidents: new NetworkHealthStore(db, dbPath).listIncidents() }); }
+    catch (error) { json(res, 500, { error: (error as Error).message }); }
+    return;
+  }
+  if (pathname === '/api/network-incident' && req.method === 'GET') {
+    const name = url.searchParams.get('name') || '';
+    const incident = new NetworkHealthStore(db, dbPath).getIncident(name);
+    if (!incident) { json(res, 404, { error: 'Network incident not found' }); return; }
+    if (url.searchParams.get('download') === '1') res.setHeader('Content-Disposition', `attachment; filename="${name}"`);
+    json(res, 200, incident);
+    return;
+  }
+
+  if (pathname === '/api/network-health' && req.method === 'GET') {
+    try {
+      const store = new NetworkHealthStore(db, dbPath);
+      const config = loadConfig();
+      json(res, 200, { enabled: config.networkMonitoringEnabled !== false, sampleIntervalSeconds: config.sampleIntervalSeconds, latest: store.latest(), samples: store.recent(Number(url.searchParams.get('minutes') || 60), 120) });
+    } catch (error) {
+      json(res, 500, { error: (error as Error).message });
+    }
+    return;
+  }
+
   if (pathname === '/api/snapshot') {
     try {
       // Always use live collection for current snapshot

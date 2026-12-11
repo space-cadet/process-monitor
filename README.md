@@ -240,3 +240,7 @@ MIT
 > - `battery-impact.png` — Battery impact ranking bars
 > - `profiles.png` — Monitoring profiles section
 > - `mobile-responsive.png` — Dashboard on narrow viewport (stacked layout)
+
+## Network failure recording
+
+The macOS monitor records DNS, router/internet reachability, and HTTPS checks on each sampling cycle. Failures save a local incident file with recent resource history. Read the latest result at `GET /api/network-health?minutes=60`. See [network monitoring](docs/NETWORK-MONITORING.md) for retention, interpretation, configuration, and testing.

@@ -1,8 +1,12 @@
 # Progress Report: process-monitor
 
-*Last Updated: 2026-09-03 02:37 IST*
+*Last Updated: 2026-12-11 20:24:56 IST*
 
 ## Project Status: Core T1-T24 milestones recorded; T22 forensic follow-up, T5 (Swift), T11 (NL Search), and T14 (ML) remain
+
+## Latest: T25 network monitoring deployed
+
+T25 implementation, network tests, browser checks, and deployment passed on 2026-12-11. T24 deployment and SQLite verification were repeated successfully. See [T25](tasks/T25.md) and [session](sessions/2026-12-11-network-monitoring.md).
 
 ### What Works
 

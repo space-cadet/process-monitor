@@ -6,6 +6,7 @@
   <title>Process Monitor</title>
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="network-panel.css?v=1">
 </head>
 <body>
   <div class="container">
@@ -104,6 +105,42 @@
           <div class="kpi-detail" id="netDetail">--</div>
         </div>
       </div>
+
+      <section class="panel network-health-panel" id="networkHealthPanel" aria-labelledby="networkHealthTitle">
+        <div class="panel-header">
+          <h2 class="panel-title" id="networkHealthTitle" style="--panel-accent: var(--accent-network)">Network checks</h2>
+          <button class="panel-btn" id="networkRefresh" type="button">Refresh checks</button>
+        </div>
+        <div class="network-health-body">
+          <div class="network-health-summary">
+            <span id="networkHealthStatus" class="network-status" role="status">Loading checks…</span>
+            <span id="networkHealthUpdated" class="network-muted"></span>
+          </div>
+          <p id="networkHealthError" class="network-error" role="alert" hidden></p>
+          <div id="networkProbeGrid" class="network-probe-grid" aria-label="Latest network check results"></div>
+          <p class="network-muted network-note">Checks run about every <span id="networkCheckInterval">30</span> seconds. Failed checks and recorded incidents appear below.</p>
+          <div class="network-history-grid">
+            <section aria-labelledby="networkEventsTitle">
+              <h3 id="networkEventsTitle">Failures &amp; recoveries <span class="network-muted">· last hour</span></h3>
+              <div id="networkEvents" class="network-records"><p class="network-muted">Loading recent checks…</p></div>
+            </section>
+            <section aria-labelledby="networkIncidentsTitle">
+              <h3 id="networkIncidentsTitle">Recorded incidents</h3>
+              <p id="networkIncidentError" class="network-error" role="alert" hidden></p>
+              <div id="networkIncidents" class="network-records"><p class="network-muted">Loading incidents…</p></div>
+            </section>
+          </div>
+        </div>
+      </section>
+      <dialog id="networkIncidentDialog" class="network-incident-dialog" aria-labelledby="networkIncidentTitle">
+        <div class="network-dialog-header">
+          <h2 id="networkIncidentTitle">Network incident</h2>
+          <button type="button" class="panel-btn" id="networkIncidentClose">Close</button>
+        </div>
+        <p id="networkIncidentSummary"></p>
+        <a id="networkIncidentDownload" class="network-download" hidden>Download incident JSON</a>
+        <div id="networkIncidentDetails"></div>
+      </dialog>
 
       <div class="main-grid">
         <div class="panel">
@@ -655,5 +692,6 @@
   </div>
 
   <script src="app.js?v=9"></script>
+  <script src="network-panel.js?v=1"></script>
 </body>
 </html>

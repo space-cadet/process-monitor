@@ -280,6 +280,7 @@ export interface WatchdogAlert {
 
 // Monitor configuration
 export interface MonitorConfig {
+  networkMonitoringEnabled?: boolean; // bounded connectivity checks each sample (default: on)
   sampleIntervalSeconds: number;   // how often to sample (default: 15)
   dbPath: string;
   retentionDays: number;

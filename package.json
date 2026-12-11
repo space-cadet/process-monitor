@@ -15,7 +15,8 @@
     "test:watchdog": "node dist/test-watchdog-evidence.js",
     "test:watchdog-storage": "node dist/test-watchdog-storage.js",
     "test": "playwright test",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:network": "node dist/test-network-monitor.js"
   },
   "keywords": [
     "macos",

@@ -1,7 +1,12 @@
 # Session Cache
 
+## 2026-12-11 — T25 network monitoring
+
+T25 complete; T24 service-runtime tests and deployment reverified. [Session](sessions/2026-12-11-network-monitoring.md). Host investigation remains open under sage-workspace INFRA-15.
+
+
 *Created: 2026-06-26 10:09:15 IST*
-*Last Updated: 2026-09-03 02:37:16 IST*
+*Last Updated: 2026-12-11 20:24:56 IST*
 
 **Started**: 2026-09-01 21:32:36 IST
 **Focus Task**: T24: Watchdog Evidence Collection and Correlation
@@ -75,7 +80,7 @@
 
 **Progress:**
 1. ✅ Interval CPU profiler implemented
-2. ✅ Live process identity model added
+2. T25 deployed and T24 reverified; use service Node 22 for SQLite checks.
 3. ⬜ SQLite provenance storage for process identity
 4. ⬜ macOS forensic adapter (launchd/plist/sample/fs_usage)
 5. ⬜ Cross-platform adapters (Linux/Windows)
@@ -83,8 +88,8 @@
 ## Next Session Focus
 
 1. Continue T22: Forensic Process Identification Layer
-2. ~~Deploy or synchronize the T24 build into the loaded sage checkout without unnecessary restarts.~~ — DONE: Audited build deployed and verified.
-3. Re-run storage tests with a compatible `better-sqlite3` native module.
+2. T25 deployed and T24 reverified; use service Node 22 for SQLite checks.
+3. Review future network incidents with sage-workspace INFRA-15.
 
 ## System Status
 

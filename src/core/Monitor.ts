@@ -8,6 +8,7 @@ import { TimeSeriesDB } from '../storage/TimeSeriesDB.js';
 import { MonitorConfig, DrainEvent, ProcessSpike, BatteryImpactEvent } from '../types/index.js';
 import { loadConfig } from '../config/ConfigManager.js';
 import { statSync } from 'fs';
+import { NetworkFailureMonitor, NetworkHealthStore } from './NetworkFailureMonitor.js';
 import { WatchdogAlertDetector } from './WatchdogAlertDetector.js';
 
 /**
@@ -27,6 +28,7 @@ export class Monitor {
   private isRunning = false;
   private tickCount = 0;
   private watchdogAlerts: WatchdogAlertDetector;
+  private networkMonitor: NetworkFailureMonitor;
   private pendingTick: Promise<void> | null = null;
 
   constructor(config: Partial<MonitorConfig> = {}) {
@@ -57,6 +59,7 @@ export class Monitor {
       this.config.batteryImpact.minDurationMinutes
     );
     this.db = new TimeSeriesDB(this.config.dbPath);
+    this.networkMonitor = new NetworkFailureMonitor(new NetworkHealthStore(this.db, this.config.dbPath));
     this.watchdogAlerts = new WatchdogAlertDetector(this.config.watchdogEvidence);
     this.alertSender = new AlertSender(this.config.alert);
     this.sleepWakeDetector = new SleepWakeDetector({
@@ -135,6 +138,11 @@ export class Monitor {
         }
       }
       
+      if (this.config.networkMonitoringEnabled !== false) {
+        try { await this.networkMonitor.collect(); }
+        catch (error) { console.error('[Network] Sampling failed:', error); }
+      }
+
       // Feed to analyzer
       this.analyzer.addSample(snapshot);
       
